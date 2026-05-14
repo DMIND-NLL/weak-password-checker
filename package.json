@@ -1,0 +1,27 @@
+{
+  "name": "weak-password-checker",
+  "version": "1.0.0",
+  "description": "A simple weak password checker practice project built with Node.js, Express and EJS.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "ejs",
+    "web-security",
+    "password-checker",
+    "practice-project"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

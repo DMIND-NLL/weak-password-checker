@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="/">弱口令检测工具</a>
+      <a class="nav-link" href="/about">关于项目</a>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="hero">
+      <h1>弱口令检测工具</h1>
+      <p>一个用于练习 Web 表单处理和基础密码规则检测的小项目。</p>
+    </section>
+
+    <section class="card layout">
+      <div class="form-area">
+        <h2>输入账号和密码</h2>
+        <form action="/check" method="post" autocomplete="off">
+          <label for="username">用户名</label>
+          <input id="username" name="username" type="text" placeholder="例如：admin" value="<%= username %>">
+
+          <label for="password">密码</label>
+          <input id="password" name="password" type="password" placeholder="请输入待检测的密码">
+
+          <button type="submit">开始检测</button>
+        </form>
+        <p class="notice">提示：本项目只做简单规则检测，适合学习和练手使用。</p>
+      </div>
+
+      <div class="result-area">
+        <h2>检测结果</h2>
+        <% if (result) { %>
+          <div class="risk-card risk-<%= result.level %>">
+            <div class="risk-title"><%= result.levelText %></div>
+            <div class="risk-score">风险分值：<%= result.score %> / 100</div>
+          </div>
+
+          <h3>检测原因</h3>
+          <ul class="list">
+            <% result.reasons.forEach(function(reason) { %>
+              <li><%= reason %></li>
+            <% }) %>
+          </ul>
+
+          <h3>建议</h3>
+          <ul class="list">
+            <% result.suggestions.forEach(function(suggestion) { %>
+              <li><%= suggestion %></li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <div class="empty">
+            输入用户名和密码后，检测结果会显示在这里。
+          </div>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="card examples">
+      <h2>可以测试的示例</h2>
+      <div class="example-grid">
+        <div>
+          <strong>admin / 123456</strong>
+          <span>常见弱口令</span>
+        </div>
+        <div>
+          <strong>test / test123</strong>
+          <span>与用户名相关</span>
+        </div>
+        <div>
+          <strong>user / Abc@2026</strong>
+          <span>相对更复杂</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
